@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sandhya Parekar — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f0e8; --bg2: #ede8df; --ink: #1c1510; --mid: #6b5f54;
+      --muted: #a89c91; --accent: #b84a2e; --border: #ddd6ca; --white: #faf8f5;
+    }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem; background: rgba(245,240,232,0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .logo span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: .85rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+    /* TOP BAND */
+    .contact-top {
+      padding: 10rem 6rem 5rem;
+      background: var(--ink); color: #fff;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end;
+      position: relative; overflow: hidden;
+    }
+    .contact-top::before {
+      content: 'Hi.';
+      position: absolute; right: 5rem; bottom: -2rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 18rem; font-weight: 300;
+      font-style: italic; color: rgba(255,255,255,.04); line-height: 1; pointer-events: none;
+    }
+    .eyebrow { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .contact-top h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,5.5vw,5rem); font-weight: 300; line-height: 1.1; }
+    .contact-top h1 em { font-style: italic; color: #e08060; }
+    .contact-top-right { color: rgba(255,255,255,.6); font-size: 1rem; line-height: 1.75; }
+    .contact-top-right strong { color: #fff; }
+
+    /* CONTACT DETAILS BAR */
+    .details-bar {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-cell {
+      padding: 2rem 2.5rem; border-right: 1px solid var(--border);
+      text-decoration: none; color: var(--ink);
+      transition: background .2s;
+      display: flex; flex-direction: column; gap: .3rem;
+    }
+    .detail-cell:last-child { border-right: none; }
+    .detail-cell:hover { background: var(--white); }
+    .detail-cell:hover .detail-val { color: var(--accent); }
+    .detail-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .detail-icon { font-size: 1.4rem; margin-bottom: .3rem; }
+    .detail-val { font-size: .88rem; font-weight: 600; word-break: break-all; transition: color .2s; }
+
+    /* MAIN AREA */
+    .contact-main { display: grid; grid-template-columns: 1fr 1.4fr; }
+
+    /* LEFT INFO */
+    .contact-left { padding: 4rem 4rem 5rem; border-right: 1px solid var(--border); }
+    .contact-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 1.5rem; }
+    .contact-left h2 em { font-style: italic; color: var(--accent); }
+
+    .info-list { display: flex; flex-direction: column; gap: 1rem; }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      padding: 1.2rem; background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; text-decoration: none; color: var(--ink);
+      transition: border-color .2s, transform .2s;
+    }
+    .info-row:hover { border-color: var(--accent); transform: translateX(4px); }
+    .info-row .icon-box {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--bg2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .info-row .info-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+    .info-row .info-lbl { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .info-row .info-val { font-size: .9rem; font-weight: 600; word-break: break-all; }
+    .info-row .info-sub { font-size: .78rem; color: var(--mid); }
+
+    .availability {
+      margin-top: 2rem; padding: 1.5rem;
+      background: linear-gradient(135deg, #1c1510, #3a2820);
+      border-radius: 16px; color: #fff;
+    }
+    .avail-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5aaa6a; margin-right: 8px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .avail-text { font-size: .88rem; font-weight: 600; }
+    .avail-sub { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: .4rem; }
+
+    /* FORM */
+    .contact-form { padding: 4rem 5rem 5rem; }
+    .form-header { margin-bottom: 2.5rem; }
+    .form-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; }
+    .form-header p { font-size: .88rem; color: var(--mid); margin-top: .4rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mid); margin-bottom: .5rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: .85rem 1.1rem;
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: 'Outfit', sans-serif;
+      font-size: .92rem; color: var(--ink); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184,74,46,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 10px;
+      font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .2s; margin-top: .5rem;
+      letter-spacing: .03em;
+    }
+    .form-submit:hover { background: #9a3820; transform: translateY(-2px); }
+
+    .success-banner {
+      display: none; align-items: center; gap: 1rem;
+      background: #f0f9f0; border: 1px solid #9ad09a;
+      border-radius: 10px; padding: 1rem 1.4rem;
+      margin-top: 1rem; font-size: .9rem; color: #2a6a2a; font-weight: 500;
+    }
+
+    footer { background: var(--ink); color: rgba(255,255,255,.4); text-align: center; padding: 2rem; font-size: .83rem; }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    @media(max-width:900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .75rem; }
+      .contact-top { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; gap: 1.5rem; }
+      .contact-top::before { display: none; }
+      .details-bar { grid-template-columns: 1fr 1fr; }
+      .detail-cell { border-bottom: 1px solid var(--border); }
+      .contact-main { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 2rem; }
+      .contact-form { padding: 3rem 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html"><span>S</span>andhya Parekar</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="contact-top">
+  <div>
+    <div class="eyebrow">✦ Say Hello</div>
+    <h1>Let's<br><em>Connect</em></h1>
+  </div>
+  <div class="contact-top-right">
+    I'm <strong>Sandhya Parekar</strong>, a first-year MCA student who's always open to conversations — whether it's about a project idea, academic collaboration, or just a friendly hello. Don't hesitate to reach out!
+  </div>
+</div>
+
+<div class="details-bar">
+  <div class="detail-cell">
+    <div class="detail-icon">👩‍🎓</div>
+    <div class="detail-label">Name</div>
+    <div class="detail-val">Sandhya Parekar</div>
+  </div>
+  <a class="detail-cell" href="#" onclick="return false;">
+    <div class="detail-icon">📚</div>
+    <div class="detail-label">Class</div>
+    <div class="detail-val">FYMCA — Roll 37</div>
+  </a>
+  <a class="detail-cell" href="mailto:sandhyamca2025_37@ncrdsims.edu.in">
+    <div class="detail-icon">📧</div>
+    <div class="detail-label">Email</div>
+    <div class="detail-val">sandhyamca2025_37@ncrdsims.edu.in</div>
+  </a>
+  <a class="detail-cell" href="https://github.com/Sandhya-Parekar" target="_blank" rel="noopener">
+    <div class="detail-icon">🐙</div>
+    <div class="detail-label">GitHub</div>
+    <div class="detail-val">github.com/Sandhya-Parekar</div>
+  </a>
+  <div class="detail-cell">
+    <div class="detail-icon">🏫</div>
+    <div class="detail-label">College</div>
+    <div class="detail-val">NCRD SIMS, Navi Mumbai</div>
+  </div>
+</div>
+
+<div class="contact-main">
+  <div class="contact-left">
+    <h2>My <em>Details</em></h2>
+
+    <div class="info-list">
+      <div class="info-row">
+        <div class="icon-box">👩‍🎓</div>
+        <div class="info-text">
+          <span class="info-lbl">Full Name</span>
+          <span class="info-val">Sandhya Parekar</span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="icon-box">🎓</div>
+        <div class="info-text">
+          <span class="info-lbl">Programme & Roll</span>
+          <span class="info-val">First Year MCA</span>
+          <span class="info-sub">Roll Number: 37</span>
+        </div>
+      </div>
+
+      <a class="info-row" href="mailto:sandhyamca2025_37@ncrdsims.edu.in">
+        <div class="icon-box">📧</div>
+        <div class="info-text">
+          <span class="info-lbl">Gmail</span>
+          <span class="info-val">sandhyamca2025_37@ncrdsims.edu.in</span>
+        </div>
+      </a>
+
+      <a class="info-row" href="https://github.com/Sandhya-Parekar" target="_blank" rel="noopener">
+        <div class="icon-box">🐙</div>
+        <div class="info-text">
+          <span class="info-lbl">GitHub Profile</span>
+          <span class="info-val">github.com/Sandhya-Parekar</span>
+          <span class="info-sub">Click to visit →</span>
+        </div>
+      </a>
+
+      <div class="info-row">
+        <div class="icon-box">🏫</div>
+        <div class="info-text">
+          <span class="info-lbl">College</span>
+          <span class="info-val">NCRD's Sterling Institute of Management Studies</span>
+          <span class="info-sub">Navi Mumbai, Maharashtra</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="availability">
+      <div><span class="avail-dot"></span><span class="avail-text">Currently Available</span></div>
+      <div class="avail-sub">Open to academic collaborations & project work</div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-header">
+      <h2>Send a Message</h2>
+      <p>Fill out the form and I'll get back to you as soon as possible.</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="fname" placeholder="Full name"/>
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="femail" placeholder="email@example.com"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Subject</label>
+      <select id="fsubject">
+        <option value="">Select a topic...</option>
+        <option>Project Collaboration</option>
+        <option>Academic Query</option>
+        <option>Internship / Opportunity</option>
+        <option>Just Saying Hi!</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Message</label>
+      <textarea id="fmessage" placeholder="Write your message here..."></textarea>
+    </div>
+
+    <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+
+    <div class="success-banner" id="successBanner">
+      ✅ &nbsp; Thank you! Your message has been sent. I'll reply soon.
+    </div>
+  </div>
+</div>
+
+<footer>Made with ❤️ by <strong>Sandhya Parekar</strong> · FYMCA Roll No. 37 · NCRD SIMS</footer>
+
+<script>
+  function handleSubmit() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const msg  = document.getElementById('fmessage').value.trim();
+
+    if (!name || !email || !msg) {
+      alert('Please fill in your name, email, and message before sending.'); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.'); return;
+    }
+
+    document.getElementById('fname').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fsubject').value = '';
+    document.getElementById('fmessage').value = '';
+
+    const banner = document.getElementById('successBanner');
+    banner.style.display = 'flex';
+    setTimeout(() => banner.style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>

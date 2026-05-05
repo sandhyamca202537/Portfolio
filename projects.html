@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sandhya Parekar — Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f0e8; --bg2: #ede8df; --ink: #1c1510; --mid: #6b5f54;
+      --muted: #a89c91; --accent: #b84a2e; --border: #ddd6ca; --white: #faf8f5;
+    }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--ink); }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem; background: rgba(245,240,232,0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .logo span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: .85rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+    /* HERO */
+    .proj-hero {
+      padding: 10rem 6rem 5rem; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: end;
+    }
+    .proj-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem,6vw,5.5rem); font-weight: 300; line-height: 1.05; }
+    .proj-hero h1 em { font-style: italic; color: var(--accent); }
+    .eyebrow { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .proj-hero-right p { font-size: 1rem; line-height: 1.75; color: var(--mid); }
+
+    /* FILTER */
+    .filter-bar { display: flex; gap: .6rem; padding: 1.5rem 6rem; border-bottom: 1px solid var(--border); background: var(--white); flex-wrap: wrap; }
+    .filter-btn { padding: .5rem 1.2rem; border-radius: 100px; border: 1.5px solid var(--border); background: transparent; font-family: 'Outfit', sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mid); cursor: pointer; transition: all .2s; }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* PROJECTS */
+    .projects-area { padding: 4rem 6rem 6rem; }
+
+    /* Featured (large) */
+    .featured-project {
+      display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; margin-bottom: 2rem;
+      background: var(--white); transition: transform .25s, box-shadow .25s;
+    }
+    .featured-project:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,.1); }
+    .featured-thumb {
+      min-height: 340px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 5rem;
+      position: relative; overflow: hidden;
+    }
+    .featured-thumb .proj-num { position: absolute; top: 1.5rem; left: 2rem; font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: rgba(255,255,255,.2); font-style: italic; line-height: 1; }
+    .thumb-terracotta { background: linear-gradient(135deg, #d4694a, #8b2a1a); }
+    .thumb-teal { background: linear-gradient(135deg, #3a9a8a, #1a5a54); }
+    .thumb-navy { background: linear-gradient(135deg, #3a5aa0, #1a2a6a); }
+    .thumb-olive { background: linear-gradient(135deg, #7a8a2a, #3a4a10); }
+
+    .featured-info { padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .proj-tag { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: .8rem; }
+    .proj-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1.2; margin-bottom: 1rem; }
+    .proj-desc { font-size: .92rem; color: var(--mid); line-height: 1.7; flex: 1; }
+    .proj-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .proj-tech { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .tech-tag { background: var(--bg2); color: var(--mid); font-size: .72rem; font-weight: 600; padding: .3rem .75rem; border-radius: 100px; }
+    .proj-status { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+    /* Grid (small) */
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .project-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; transition: transform .25s, box-shadow .25s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.09); }
+    .card-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+    .card-body { padding: 1.5rem; }
+    .card-body .proj-tag { margin-bottom: .5rem; }
+    .card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: .5rem; }
+    .card-body p { font-size: .83rem; color: var(--mid); line-height: 1.6; }
+    .card-tech { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: 1rem; }
+
+    /* Hidden by filter */
+    .project-card.hidden, .featured-project.hidden { display: none; }
+
+    /* CTA */
+    .cta-band { background: var(--ink); color: #fff; padding: 4rem 6rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .cta-band h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; }
+    .cta-band h2 em { font-style: italic; color: #e08060; }
+    .btn-cta { padding: .85rem 2rem; background: var(--accent); color: #fff; border: none; border-radius: 6px; font-family: 'Outfit', sans-serif; font-size: .9rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .2s; }
+    .btn-cta:hover { background: #9a3820; }
+
+    footer { background: var(--ink); color: rgba(255,255,255,.4); text-align: center; padding: 2rem; font-size: .83rem; border-top: 1px solid rgba(255,255,255,.08); }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    @media(max-width:900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .75rem; }
+      .proj-hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; gap: 1.5rem; }
+      .filter-bar { padding: 1rem 2rem; }
+      .projects-area { padding: 3rem 2rem 4rem; }
+      .featured-project { grid-template-columns: 1fr; }
+      .featured-thumb { min-height: 200px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .cta-band { flex-direction: column; align-items: flex-start; padding: 3rem 2rem; }
+    }
+    @media(max-width:550px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html"><span>S</span>andhya Parekar</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="proj-hero">
+  <div>
+    <div class="eyebrow">✦ My Work</div>
+    <h1>Projects &<br><em>Builds</em></h1>
+  </div>
+  <div class="proj-hero-right">
+    <p>A collection of academic and personal projects — each one a stepping stone in my journey to becoming a better developer. Small beginnings, big ambitions.</p>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+  <button class="filter-btn" onclick="filterProjects('web', this)">Web</button>
+  <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
+  <button class="filter-btn" onclick="filterProjects('database', this)">Database</button>
+  <button class="filter-btn" onclick="filterProjects('academic', this)">Academic</button>
+</div>
+
+<div class="projects-area">
+
+  <!-- FEATURED -->
+  <div class="featured-project" data-tags="web academic">
+    <div class="featured-thumb thumb-terracotta">
+      <div class="proj-num">01</div>
+      🌐
+    </div>
+    <div class="featured-info">
+      <div>
+        <div class="proj-tag">Web · HTML / CSS / JS</div>
+        <h2 class="proj-title">Personal Portfolio Website</h2>
+        <p class="proj-desc">A fully responsive, multi-page personal portfolio built from scratch using vanilla HTML, CSS, and JavaScript. Features smooth navigation, distinct page layouts, contact form, and a clean light-theme aesthetic designed to present skills and work professionally.</p>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-tech">
+          <span class="tech-tag">HTML5</span>
+          <span class="tech-tag">CSS3</span>
+          <span class="tech-tag">JavaScript</span>
+        </div>
+        <span class="proj-status">✅ Completed</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="featured-project" data-tags="database academic">
+    <div class="featured-thumb thumb-teal">
+      <div class="proj-num">02</div>
+      🗃️
+    </div>
+    <div class="featured-info">
+      <div>
+        <div class="proj-tag">Database · MySQL</div>
+        <h2 class="proj-title">Student Record Management System</h2>
+        <p class="proj-desc">A relational database project designed to manage student academic records. Includes full schema design with normalisation (3NF), ER diagram, stored procedures, and a set of complex SQL queries for generating reports on attendance, grades, and performance.</p>
+      </div>
+      <div class="proj-footer">
+        <div class="proj-tech">
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">SQL</span>
+          <span class="tech-tag">ER Diagrams</span>
+        </div>
+        <span class="proj-status">✅ Completed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="projects-grid" style="margin-top:1.4rem;">
+
+    <div class="project-card" data-tags="python academic">
+      <div class="card-thumb thumb-navy">🧮</div>
+      <div class="card-body">
+        <div class="proj-tag">Python · CLI</div>
+        <h3>Simple Calculator</h3>
+        <p>A Python CLI calculator supporting arithmetic, modulus, and power operations with clean input validation.</p>
+        <div class="card-tech"><span class="tech-tag">Python</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" data-tags="web academic">
+      <div class="card-thumb thumb-olive">📱</div>
+      <div class="card-body">
+        <div class="proj-tag">Web · Responsive</div>
+        <h3>Responsive Landing Page</h3>
+        <p>A mobile-first product landing page using CSS Grid and Flexbox — fully responsive across all screen sizes.</p>
+        <div class="card-tech"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" data-tags="python academic">
+      <div class="card-thumb thumb-terracotta">📊</div>
+      <div class="card-body">
+        <div class="proj-tag">Python · Data</div>
+        <h3>Student Grade Analyser</h3>
+        <p>A Python script that reads student marks from a CSV and outputs grade summaries, averages, and pass/fail stats.</p>
+        <div class="card-tech"><span class="tech-tag">Python</span><span class="tech-tag">CSV</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" data-tags="web academic">
+      <div class="card-thumb thumb-teal">📝</div>
+      <div class="card-body">
+        <div class="proj-tag">Web · Form Design</div>
+        <h3>Registration Form UI</h3>
+        <p>A styled multi-step registration form with client-side validation, field highlighting, and success states.</p>
+        <div class="card-tech"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JS</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" data-tags="database academic">
+      <div class="card-thumb thumb-navy">🏪</div>
+      <div class="card-body">
+        <div class="proj-tag">Database · DBMS</div>
+        <h3>Library Management DB</h3>
+        <p>Designed a normalised database for a library system — books, members, issues, returns and overdue tracking.</p>
+        <div class="card-tech"><span class="tech-tag">MySQL</span><span class="tech-tag">SQL</span></div>
+      </div>
+    </div>
+
+    <div class="project-card" data-tags="python academic">
+      <div class="card-thumb thumb-olive">🔐</div>
+      <div class="card-body">
+        <div class="proj-tag">Python · Logic</div>
+        <h3>Password Strength Checker</h3>
+        <p>A Python utility that evaluates password strength based on length, character variety, and common patterns.</p>
+        <div class="card-tech"><span class="tech-tag">Python</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2>Want to see more<br>or <em>collaborate?</em></h2>
+  <a class="btn-cta" href="contact.html">Get in Touch</a>
+</div>
+
+<footer>Made with ❤️ by <strong>Sandhya Parekar</strong> · FYMCA Roll No. 37 · NCRD SIMS</footer>
+
+<script>
+  function filterProjects(tag, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cards = document.querySelectorAll('.project-card, .featured-project');
+    cards.forEach(card => {
+      const tags = (card.dataset.tags || '').split(' ');
+      card.classList.toggle('hidden', tag !== 'all' && !tags.includes(tag));
+    });
+  }
+</script>
+</body>
+</html>
